@@ -9,5 +9,5 @@ Alongside, I will curate a **Rust LookupSheet**.
 | Day | Python | Rust|
 |:----|:----:|:----:|
 | 1. Dusty sand | ** | ** |
-| 2. | | |
+| 2. Fulminating Farmland | ** | in progress|
 
