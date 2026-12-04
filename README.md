@@ -9,5 +9,7 @@ Alongside, I will curate a **Rust LookupSheet**.
 | Day | Python | Rust|
 |:----|:----:|:----:|
 | 1. Dusty sand | ** | ** |
-| 2. Fulminating Farmland | ** | in progress|
+| 2. Fulminating Farmland | ** | *|
+| 3. Foggy Forest | * | |
+| 4. Perilous Pier | ** | |
 

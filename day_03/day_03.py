@@ -29,3 +29,15 @@ for r in range(rows):
             if forest[r][c+dist] + forest[r+dist][c] + forest[r+dist][c+dist] == '###':
                 sol1 += 1
 print(f'Solution P1: {sol1}')
+
+'''
+Different approach now: lets find all trees first
+'''
+from itertools import combinations
+trees = []
+for r in range(rows):
+    for c in range(cols):
+        if forest[r][c]=='#':
+            trees.append((r,c))
+print(trees)
+print(*combinations(trees, 2))

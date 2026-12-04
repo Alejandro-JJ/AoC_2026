@@ -31,5 +31,4 @@ mapa.get(key)
 import std:fs;
 let input = fs.read_to_string(<path>);
 let letters: Vec<char> = input.chars().collect();
-
 ```
