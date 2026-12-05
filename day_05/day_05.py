@@ -1,80 +1,70 @@
 from itertools import product
 from tqdm import tqdm
-def read_button(button):
-    '''
-    Return operation type and value
-    '''
-    text = button[1:-1] # delete braces
-    if text=="bksp":
-        return "del", 0
+
+def press_button(curr_display, button):
+    """
+    A refactored function function to parse the button
+    AND apply the operation, all at once
+    Might make part 2 easier
+    The button should be stripped from [ ]
+    """
+    if button=="bksp":
+        return curr_display//10
     
-    elif text=="oct":
-        return "oct", 0
+    elif button=="oct":
+        return int(oct(curr_display)[2:])
 
-    elif "->" in text:
-        a, b = text.split("->")
-        return "sub", (int(a),int(b))
+    elif "->" in button:
+        old_dig, new_dig = button.split("->")
+        return int(str(curr_display).replace(old_dig, new_dig))
+    
+    elif "/" in button:
+        return curr_display//int(button[1:])
 
-    elif "/" in text:
-        return "div", int(text[1:])
+    elif "*" in button:
+        return curr_display*int(button[1:])
+    
+    elif button==" ": # I need this for no-action 
+        return curr_display
+    
+    else: # add digit
+        return curr_display*10+int(button)
 
-    elif "*" in text:
-        return "mul", int(text[1:])
-
-    else:
-        return "wrt", int(text)
-
-
-# Individual operations
-def bksp(display):
-    return display//10
-
-def oct_button(display):
-    tmp = oct(display)
-    return int(tmp[2:])
-
-def sub(display, a, b):
-    return int(str(display).replace(str(a), str(b)))
-
-def div(display, val):
-    return display//val
-
-def mul(display, val):
-    return display*val
-
-def wrt(display, val):
-    return display*10 + val
 
 # Parsing
 with open('input.txt') as f:
-    buttons = [b for b in f.readline().strip().split()]
+    # we get rid of parentheses here
+    buttons = [b[1:-1] for b in f.readline().strip().split()]
 
-button_combos = list(product(buttons, repeat=3)) + list(product(buttons, repeat=2)) + list(product(buttons, repeat=1)) 
-#button_combos = buttons
+# Add a no-action button to have all possible combos
+buttons_ext = buttons.copy()
+buttons_ext.append(" ")
 
-print(f"There are {len(button_combos)} button combos")
-
-numbers = set()
-for button_combo in tqdm(button_combos):
-    #print(f"We try button combo: {button_combo}")
+sol_1 = set()
+button_combos = list(product(buttons_ext, repeat=3))
+for button_combo in button_combos:
     display = 0
     for button in button_combo:
-        op, val = read_button(button)
-        #print(f"We have button {op} with value {val}")
-        match op:
-            case "del":
-                display = bksp(display)
-            case "oct":
-                display = oct_button(display)
-            case "sub":
-                display = sub(display, val[0], val[1])
-            case "div":
-                display = div(display, val)
-            case "mul":
-                display = mul(display, val)
-            case "wrt":
-                display = wrt(display, val)
-    if display not in numbers:
-        numbers.add(display)
-print(sum(numbers))
-        
+        display = press_button(display, button)
+    if display not in sol_1:
+        sol_1.add(display)
+print(f'Solution P1: {sum(sol_1)}')
+
+
+
+# BFS for part 2
+reach = set()
+queue = [0]
+
+while queue:
+    #if len(queue)%10==0:
+    #    print(len(queue))
+
+    curr = queue.pop()
+
+    for button in buttons:
+        number = press_button(curr, button)
+        if number not in reach and number<=9999:
+            reach.add(number)
+            queue.append(number)
+print(f'Solution P2: {sum(reach)}')
